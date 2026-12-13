@@ -1,6 +1,9 @@
-# Ply Launcher
+# Ply Launcher (Windows)
 
 `acted-tumor.tun.ply.gg` sunucusu için Tauri + Rust + TypeScript ile yazılmış özel Minecraft launcher'ı.
+
+> **Windows sürümü.** Linux sürümü ayrı repodadır:
+> [ply-launcher-linux](https://github.com/yoyomytr01/ply-launcher-linux)
 
 ## Özellikler
 
@@ -19,11 +22,6 @@
 - Node.js 20+ ve npm
 - Rust (stable, MSVC toolchain)
 - Visual Studio Build Tools (C++ iş yükü)
-
-**Arch Linux**
-- `webkit2gtk-4.1`, `gtk3`, `libappindicator-gtk3`, `librsvg`, `xdg-utils`
-- `rust`, `nodejs`, `npm`, `patchelf`
-- Java 21 gerekmez; launcher yoksa Temurin 21'i indirir.
 
 ## Geliştirme
 
@@ -50,48 +48,6 @@ npm.cmd run tauri build
 
 - Uygulama: `src-tauri/target/release/ply-launcher.exe`
 - Kurulum: `src-tauri/target/release/bundle/nsis/Ply Launcher_0.1.0_x64-setup.exe`
-
-### Arch Linux üzerinde derleme
-
-Linux çıktısı Windows'ta üretilemez; Arch Linux makinesinde veya Arch tabanlı bir
-konteynerde derlenmelidir.
-
-```bash
-sudo pacman -S --needed base-devel rust nodejs npm webkit2gtk-4.1 \
-  libappindicator-gtk3 librsvg patchelf
-
-chmod +x build-linux.sh
-./build-linux.sh
-```
-
-Çıktılar:
-
-- AppImage: `src-tauri/target/release/bundle/appimage/`
-- Debian paketi: `src-tauri/target/release/bundle/deb/`
-
-AppImage'ı çalıştırmak için:
-
-```bash
-chmod +x "src-tauri/target/release/bundle/appimage/Ply Launcher_0.1.0_amd64.AppImage"
-./"src-tauri/target/release/bundle/appimage/Ply Launcher_0.1.0_amd64.AppImage"
-```
-
-#### Arch paketi (PKGBUILD)
-
-`packaging/arch` altındaki paket, Tauri'nin ürettiği `.deb` içeriğini Arch
-paketine dönüştürür:
-
-```bash
-cd packaging/arch
-chmod +x make-source.sh
-./make-source.sh
-makepkg -si
-```
-
-`makepkg` root olarak çalıştırılmamalıdır. İlk derleme Cargo ve npm bağımlılıklarını
-indirdiği için internet bağlantısı gerektirir. Paket adı: `ply-launcher`.
-
-> `PKGBUILD` içindeki `url` alanını kendi proje adresinizle değiştirebilirsiniz.
 
 ## Microsoft girişi kurulumu
 
@@ -208,11 +164,6 @@ Düz dizi, `{"items": [...]}`, `{"news": [...]}` ve `{"announcements": [...]}` b
 ```
 
 Sürüm numarası `0.1.0` biçiminde karşılaştırılır. Güncelleme varsa kenar çubuğunda **Güncelle** düğmesi görünür; Windows'ta indirilen NSIS kurulumu `/S` ile sessiz çalıştırılır ve launcher kapanır.
-
-Linux'ta otomatik güncelleme yalnızca **AppImage** sürümünde desteklenir; indirilen
-yeni AppImage çalışan dosyanın üzerine yazılır ve launcher yeniden başlatılır.
-Arch paketiyle (pacman/AUR) kurulan sürümler `sudo pacman -Syu` ile güncellenmelidir.
-Linux için `update_url` ayrı bir AppImage adresi döndürmelidir.
 
 ## Notlar
 
