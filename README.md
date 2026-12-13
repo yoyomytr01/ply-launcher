@@ -1,174 +1,170 @@
+<div align="center">
+
+<img src="src-tauri/icons/icon.png" width="112" alt="Ply Launcher ikonu" />
+
 # Ply Launcher (Windows)
 
-`acted-tumor.tun.ply.gg` sunucusu için Tauri + Rust + TypeScript ile yazılmış özel Minecraft launcher'ı.
+**Windows için Tauri 2 + Rust + TypeScript tabanlı, gömülü modpack destekli Minecraft NeoForge başlatıcısı.**
 
-> **Windows sürümü.** Linux sürümü ayrı repodadır:
-> [ply-launcher-linux](https://github.com/yoyomytr01/ply-launcher-linux)
+[![Version](https://img.shields.io/github/v/release/yoyomytr01/ply-launcher?label=S%C3%BCr%C3%BCm&color=2ea44f)](https://github.com/yoyomytr01/ply-launcher/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/yoyomytr01/ply-launcher/total?label=%C4%B0ndirme&color=0969da)](https://github.com/yoyomytr01/ply-launcher/releases)
+![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20(x64)-0078D6)
+![Stack](https://img.shields.io/badge/Altyap%C4%B1-Tauri%202%20%E2%80%A2%20Rust%20%E2%80%A2%20TS-DEA584)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20%2B%20NeoForge-55A630)
 
-## Özellikler
+**Diğer Platformlar:** [Linux / Arch](https://github.com/yoyomytr01/ply-launcher-linux) • [Android](https://github.com/yoyomytr01/ply-launcher-android)
 
-- **Offline giriş** (kullanıcı adı ile) ve **Microsoft hesabı ile giriş** (device code akışı)
-- Minecraft **1.21.1** ve **NeoForge 21.1.243** otomatik kurulumu
-- Gerekli **Java 21**'i bulma, yoksa Temurin JRE 21'i otomatik indirme
-- **Create: Fly High 4.0.0** mod paketi kurulumla birlikte gelir; Modrinth `.mrpack` ve eski JSON manifest desteği
-- **Haber/duyuru** akışı (uzaktan JSON, hata durumunda yerel duyurular)
-- **Otomatik güncelleme** kontrolü; Windows'ta NSIS, Linux'ta AppImage güncellemesi
-- Sunucu durumu, oyun konsolu, RAM/Java/oyun klasörü ayarları
+</div>
 
-## Gereksinimler
+---
 
-**Windows 10/11**
-- WebView2 kurulu olmalı (Windows 11'de hazır gelir)
-- Node.js 20+ ve npm
-- Rust (stable, MSVC toolchain)
-- Visual Studio Build Tools (C++ iş yükü)
+> **Ply Launcher**, `acted-tumor.tun.ply.gg` sunucusu ve **Create: Fly High 4.0.0** modpack'i için özel olarak geliştirilmiş, kurulum gerektirmeyen veya tek tıkla kurulabilen hafif ve modern Windows başlatıcısıdır. İlk açılışta **Java 21**, **Minecraft 1.21.1**, **NeoForge 21.1.243** ve tüm modları otomatik hazırlar.
 
-## Geliştirme
+---
+
+## ✨ Özellikler
+
+- **📦 Gömülü Modpack (Create: Fly High 4.0.0):** `create-fly-high-4.0.0.mrpack` doğrudan uygulamaya gömülüdür; ilk oyunda ~200 mod dosyası (~508 MB) otomatik indirilir ve **SHA1 doğrulaması** ile kontrol edilir.
+- **⚡ Otomatik Kurulum:** Java 21 (**Eclipse Temurin JRE 21**), Minecraft 1.21.1 ve NeoForge 21.1.243 tek tıkla indirilir ve kurulur; kullanıcının elle Java veya NeoForge kurması gerekmez.
+- **🌐 Tek Tıkla Sunucu Bağlantısı:** `--quickPlayMultiplayer` desteğiyle oyuna doğrudan `acted-tumor.tun.ply.gg` sunucusuna bağlı olarak başlanabilir.
+- **👤 Çift Giriş Modu:** **Offline (yerel kullanıcı adı)** ve **Microsoft (Device Code OAuth)** giriş yöntemlerini destekler.
+- **🔄 Otomatik Güncelleme & Haber Akışı:** Uzak JSON üzerinden haber duyuruları ve yeni sürümlerde NSIS `/S` ile sessiz otomatik güncelleme desteği (`update.example.json`).
+- **🛠️ Özelleştirilebilir Ayarlar:** RAM miktarı (varsayılan/önerilen `6144 MB`), JVM argümanları, pencere çözünürlüğü, sunucu adresi ve özel `.mrpack` / manifest URL'si.
+
+---
+
+## 📥 İndirme ve Kurulum
+
+En güncel sürümü [**Releases**](https://github.com/yoyomytr01/ply-launcher/releases/latest) sayfasından indirebilirsiniz:
+
+| Paket | Dosya | Boyut | Açıklama |
+| --- | --- | --- | --- |
+| **Kurulum (Önerilen)** | `Ply-Launcher_0.1.0_x64-setup.exe` | ~72 MB | NSIS yükleyici, Başlat Menüsü kısayolu ve otomatik güncelleme desteği |
+| **Taşınabilir (Portable)** | `Ply-Launcher_0.1.0_x64-portable.exe` | ~5 MB | Kurulum gerektirmez, doğrudan çalıştırılır (Windows WebView2 gerektirir) |
+
+### Kurulum Adımları
+
+1. `Ply-Launcher_0.1.0_x64-setup.exe` dosyasını indirin ve çalıştırın.
+2. Windows SmartScreen uyarısı çıkarsa **Ek bilgi → Yine de çalıştır** seçeneğini kullanın.
+3. Başlatıcıyı açın, **Offline** kullanıcı adınızı girin (veya Microsoft hesabınızla giriş yapın) ve **Oyna** butonuna basın.
+4. İlk kurulumda Java 21, NeoForge ve Create: Fly High modları otomatik indirilip doğrulanacaktır.
+
+---
+
+## 💻 Sistem Gereksinimleri
+
+| Bileşen | Minimum / Önerilen |
+| --- | --- |
+| **İşletim Sistemi** | Windows 10 / Windows 11 (64-bit) |
+| **WebView** | Microsoft Edge WebView2 Runtime *(Windows 11'de hazır gelir)* |
+| **RAM** | En az 8 GB sistem belleği *(oyun için 6144 MB ayrılması önerilir)* |
+| **Depolama** | Kurulum + modpack + oyun verileri için ~4 GB boş alan |
+| **Ağ** | İlk modpack/runtime kurulumu ve sunucu bağlantısı için internet |
+
+---
+
+## ⚙️ Yapılandırma ve Veri Klasörleri
+
+Tüm launcher verileri varsayılan olarak şu dizinde saklanır:
+
+```text
+%APPDATA%\PlyLauncher\
+├── config.json      # RAM, JVM, hesap, sunucu ve manifest ayarları
+├── runtime\         # Otomatik indirilen Temurin JRE 21
+└── minecraft\       # Minecraft 1.21.1, NeoForge, mods, saves, config
+```
+
+### Uzak Manifest, Haber ve Güncelleme Yapısı
+
+Launcher; modpack kurulumu, haber kartları ve otomatik güncelleme için örnek şablonları içerir:
+
+- **`modpack.example.json`** — Gömülü `.mrpack` dışında harici `.mrpack` veya eski JSON mod manifest URL'si tanımlama
+- **`news.example.json`** — Başlatıcı ana ekranında gösterilecek duyuru ve yama notları
+- **`update.example.json`** — Sürüm kontrolü ve sessiz NSIS yükleyici (`/S`) güncelleme tanımı
+- **`config.example.json`** — `ramMb` (`6144`), `serverHost`, `manifestUrl`, `newsUrl`, `updateUrl` varsayılanları
+
+### Microsoft Girişi (İsteğe Bağlı Azure Yapılandırması)
+
+Device Code akışını kendi Azure uygulamanızla kullanmak için:
+
+1. [Azure Portal → App registrations](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade) üzerinden yeni bir uygulama oluşturun.
+2. **Supported account types:** *Personal Microsoft accounts only* seçin.
+3. **Authentication → Advanced settings → Allow public client flows:** **Yes** yapın.
+4. Oluşan **Application (client) ID** değerini launcher ayarlarındaki **Microsoft Client ID** alanına girin.
+
+---
+
+## 🛠️ Kaynaktan Derleme
+
+Projeyi yerel ortamınızda derlemek için **Node.js**, **Rust (MSVC toolchain)** ve **WebView2** kurulu olmalıdır:
 
 ```powershell
+# Bağımlılıkları yükle
 npm.cmd install
+
+# Geliştirme modunda çalıştır
 npm.cmd run tauri dev
-```
 
-> PowerShell betik politikası `npm.ps1`'i engelliyorsa `npm.cmd` kullanın.
-
-Sadece arayüzü denemek için:
-
-```powershell
+# Yalnızca arayüzü (Vite) geliştir
 npm.cmd run dev
-```
 
-## Derleme
-
-```powershell
+# Üretim derlemesi ve NSIS kurulum paketi üret
 npm.cmd run tauri build
 ```
 
-Çıktılar:
+Derleme çıktıları şu konumlarda oluşturulur:
+- Çalıştırılabilir dosya: `src-tauri\target\release\ply-launcher.exe`
+- Kurulum paketi: `src-tauri\target\release\bundle\nsis\Ply Launcher_0.1.0_x64-setup.exe`
 
-- Uygulama: `src-tauri/target/release/ply-launcher.exe`
-- Kurulum: `src-tauri/target/release/bundle/nsis/Ply Launcher_0.1.0_x64-setup.exe`
+---
 
-## Microsoft girişi kurulumu
+## 📁 Proje Yapısı
 
-1. [Azure Portal](https://portal.azure.com) → **Microsoft Entra ID** → **App registrations** → **New registration**.
-2. Desteklenen hesap türü: **Personal Microsoft accounts only** (launcher `consumers` endpoint'ini kullanır).
-3. Kaydettikten sonra **Authentication** → **Allow public client flows** = **Yes**.
-4. **Application (client) ID** değerini kopyalayıp launcher'da **Ayarlar → Microsoft Client ID** alanına yapıştır.
-
-Client secret gerekmez. Microsoft hesabında **Minecraft: Java Edition** satın alınmış olmalıdır.
-
-## Veri klasörleri
-
-| Ne | Windows | Linux |
-| --- | --- | --- |
-| Ayarlar | `%APPDATA%\PlyLauncher\config.json` | `~/.local/share/PlyLauncher/config.json` |
-| Hesap | `%APPDATA%\PlyLauncher\account.json` | `~/.local/share/PlyLauncher/account.json` |
-| Oyun | `%APPDATA%\PlyLauncher\game` | `~/.local/share/PlyLauncher/game` |
-| Java | `%APPDATA%\PlyLauncher\runtime` | `~/.local/share/PlyLauncher/runtime` |
-| Gömülü paket | Kurulum klasörü `resources\...` | `/usr/lib/ply-launcher/resources/...` veya AppImage yanı |
-
-`game_dir` boşsa oyun klasörü yukarıdaki varsayılan konumdur. `account.json`
-Microsoft yenileme anahtarı içerir; paylaşmayın.
-
-## Ayarlar
-
-Arayüzdeki **Ayarlar** ekranından tüm alanlar düzenlenebilir. Varsayılanlar `config.example.json` dosyasındadır:
-
-- `server_address`: sunucu adresi (varsayılan `acted-tumor.tun.ply.gg`)
-- `minecraft_version` / `loader` / `loader_version`: sürüm bilgileri
-- `modpack_url`: mod paketi kaynağı (`bundled:create-fly-high`, `.mrpack` URL'si, yerel `.mrpack` yolu veya eski JSON manifest adresi)
-- `news_url`: haber JSON adresi
-- `update_url`: güncelleme manifest adresi
-- `microsoft_client_id`: Azure uygulama kimliği
-- `ram_mb`: ayrılacak RAM (1024–16384). Create: Fly High için 6144 MB önerilir.
-- `java_path`: boş bırakılırsa otomatik bulunur
-- `game_dir`: boş bırakılırsa platforma göre `%APPDATA%\PlyLauncher\game` veya `~/.local/share/PlyLauncher/game`
-
-## Mod paketi
-
-Varsayılan olarak **Create: Fly High 4.0.0** paketi uygulamaya gömülüdür
-(`bundled:create-fly-high`). İlk oyunda 200 dosya (yaklaşık 508 MB) indirilir,
-SHA1 ile doğrulanır; `overrides/` içindeki config ve KubeJS dosyaları oyun
-klasörüne çıkarılır. Paket sürümü değiştiğinde eski paket dosyaları temizlenir.
-
-Alternatif kaynaklar:
-
-- `https://ornek.example.com/paket.mrpack`: Modrinth `.mrpack` adresi
-- `C:\yol\paket.mrpack`: yerel `.mrpack` dosyası
-- Eski JSON manifest adresi (`modpack.example.json`)
-
-Modrinth `.mrpack` dosyası `modrinth.index.json`, `overrides/` ve
-`client-overrides/` içerir; launcher dosyaları `path` alanına göre oyun
-klasörüne yerleştirir ve `hashes.sha1` ile doğrular.
-
-### Eski JSON manifest biçimi
-
-`modpack_url` bir HTTPS adresinde JSON döndürürse (`modpack.example.json`):
-
-```json
-{
-  "name": "Ply Sunucu Paketi",
-  "version": "1.0.0",
-  "minecraft": "1.21.1",
-  "neoforge": "21.1.243",
-  "delete_obsolete": true,
-  "mods": [
-    {
-      "name": "ornek-mod-1.0.0.jar",
-      "url": "https://ornek.example.com/mods/ornek-mod-1.0.0.jar",
-      "sha1": "0123456789abcdef0123456789abcdef01234567"
-    }
-  ]
-}
+```text
+ply-launcher/
+├── README.md
+├── index.html                  # Tauri uygulama giriş HTML'i
+├── package.json                # Vite + Tauri CLI betikleri
+├── tsconfig.json               # TypeScript yapılandırması
+├── vite.config.ts              # Vite derleme yapılandırması
+├── make-icon.ps1               # İkon dönüştürme betiği
+├── config.example.json         # Örnek kullanıcı yapılandırması
+├── modpack.example.json        # Örnek modpack manifesti
+├── news.example.json           # Örnek haber akışı
+├── update.example.json         # Örnek otomatik güncelleme manifesti
+├── public/                     # Statik arayüz varlıkları
+├── src/
+│   ├── main.ts                 # Arayüz mantığı ve Tauri IPC çağrıları
+│   └── styles.css              # Başlatıcı arayüz stilleri
+└── src-tauri/
+    ├── Cargo.toml              # Rust bağımlılıkları
+    ├── tauri.conf.json         # Tauri pencere, bundle ve kaynak ayarları
+    ├── capabilities/           # Tauri v2 izin tanımları
+    ├── icons/                  # Uygulama ikonları (.ico, .png)
+    ├── resources/
+    │   └── create-fly-high-4.0.0.mrpack
+    └── src/                    # Rust backend (indirme, SHA1, Java/NeoForge, launch)
 ```
 
-- `name`: mods klasörüne yazılacak dosya adı (`*.jar`). URL'den de türetilebilir.
-- `sha1`: önerilir; mevcut dosyalar doğrulanır, indirilen dosyalar tekrar kontrol edilir.
-- `delete_obsolete`: launcher'ın daha önce kurduğu ve manifestten çıkarılan modları siler (kullanıcıya ait bilinmeyen dosyalara dokunmaz). Varsayılan `true`.
-- Dizi biçiminde (`[ { ... } ]`) sade bir mod listesi de kabul edilir.
+---
 
-Launcher, mod paketini her oyun başlatmasında sunucuya bağlanmadan önce eşitler. Eşitleme başarısız olursa mevcut dosyalarla devam edilir ve konsola uyarı yazılır.
+## 📌 Notlar ve Krediler
 
-## Haberler
+- **Altyapı:** [Tauri 2](https://tauri.app/) + Rust + TypeScript
+- **Java Runtime:** [Eclipse Temurin JRE 21](https://adoptium.net/)
+- **Mod Yükleyici:** [NeoForge](https://neoforged.net/) (Minecraft `1.21.1`)
+- **Gömülü Modpack:** Create: Fly High `4.0.0`
 
-`news_url` boşsa veya adres yanıt vermezse yerel duyurular gösterilir (`news.example.json`):
+---
 
-```json
-{
-  "items": [
-    {
-      "title": "Yeni sezon",
-      "body": "Detaylar Discord'da.",
-      "date": "2026-12-11",
-      "tag": "Duyuru",
-      "url": "https://example.com/haber/1",
-      "image": "https://example.com/gorsel.png"
-    }
-  ]
-}
-```
+## 🐛 Sorun Bildirimi
 
-Düz dizi, `{"items": [...]}`, `{"news": [...]}` ve `{"announcements": [...]}` biçimleri desteklenir.
+Hata karşılaşırsanız [Issues](https://github.com/yoyomytr01/ply-launcher/issues) üzerinden işletim sistemi sürümünüzü, hata mesajını ve varsa `%APPDATA%\PlyLauncher\` altındaki log detaylarını paylaşabilirsiniz.
 
-## Güncelleme
+---
 
-`update_url` bir JSON manifest döndürmelidir (`update.example.json`):
+<div align="center">
 
-```json
-{
-  "version": "0.1.1",
-  "notes": "Hata düzeltmeleri.",
-  "url": "https://ornek.example.com/updates/Ply-Launcher_0.1.1_x64-setup.exe"
-}
-```
+**Ply Launcher** • *Windows (x64) için hazırlandı*
 
-Sürüm numarası `0.1.0` biçiminde karşılaştırılır. Güncelleme varsa kenar çubuğunda **Güncelle** düğmesi görünür; Windows'ta indirilen NSIS kurulumu `/S` ile sessiz çalıştırılır ve launcher kapanır.
-
-## Notlar
-
-- Offline giriş yalnızca `online-mode=false` olan sunucularda çalışır.
-- NeoForge ilk kurulumda resmi yükleyiciyi indirir ve birkaç dakika sürebilir.
-- Oyun, ayarlardaki sunucu adresine `--quickPlayMultiplayer` ile doğrudan bağlanır.
-- Path ayırıcıları Windows'ta `;`, Linux'ta `:` olarak otomatik seçilir; sınıf yolu ve
-  LWJGL native dosyaları platforma göre çözülür.
+</div>
